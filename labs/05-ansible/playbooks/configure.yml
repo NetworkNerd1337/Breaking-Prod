@@ -1,0 +1,74 @@
+---
+# Configure the FRR routers from the shared inventory.
+#
+# Run from labs/05-ansible:
+#   ansible-playbook playbooks/configure.yml
+#
+# What happens, per router:
+#   1. The config is rendered on the control node from templates/frr.conf.j2
+#      and the shared inventory (../../inventory/devices.yaml).
+#   2. The rendered file is copied to the router with a shell heredoc.
+#   3. The running config is compared with the rendered file. If they
+#      match, nothing happens. If they differ, the config is applied with
+#      `vtysh -f` and saved with `write memory`.
+#
+# Why raw, not the usual modules?
+#   The routers are Alpine containers with only an SSH server added — no
+#   Python. Ansible's normal modules (command, copy, template run against a
+#   host) need Python on the target, so they cannot work here. `raw` runs a
+#   command over SSH and needs nothing on the target. Template rendering
+#   happens on the control node (delegate_to: localhost), where Python does
+#   exist. See VERIFICATION.md at the repository root.
+- name: Configure FRR routers from the inventory
+  hosts: routers
+  gather_facts: false
+
+  vars_files:
+    - ../../inventory/devices.yaml
+
+  vars:
+    rendered_dir: "{{ playbook_dir }}/../rendered"
+
+  tasks:
+    - name: Render the router config on the control node
+      ansible.builtin.template:
+        src: ../templates/frr.conf.j2
+        dest: "{{ rendered_dir }}/{{ inventory_hostname }}.conf"
+        mode: "0644"
+      delegate_to: localhost
+      vars:
+        router: "{{ routers | selectattr('name', 'equalto', inventory_hostname) | first }}"
+
+    - name: Copy the rendered config to the router
+      ansible.builtin.raw: |
+        cat > /tmp/{{ inventory_hostname }}.conf <<'BP_EOF'
+        {{ lookup('file', rendered_dir + '/' + inventory_hostname + '.conf') }}
+        BP_EOF
+      changed_when: false
+
+    - name: Check whether the running config already matches
+      ansible.builtin.raw: |
+        vtysh -c 'show running-config' | tail -n +4 | grep -v '^!$' | grep -v '^$' | grep -v '^line vty$' | sort > /tmp/running.sorted
+        grep -v '^!$' /tmp/{{ inventory_hostname }}.conf | grep -v '^$' | sort > /tmp/desired.sorted
+        diff -q /tmp/running.sorted /tmp/desired.sorted
+      register: config_diff
+      changed_when: false
+      failed_when: false
+
+    - name: Apply the config when it differs
+      ansible.builtin.raw: vtysh -f /tmp/{{ inventory_hostname }}.conf
+      when: config_diff.rc != 0
+
+    - name: Save the running config
+      ansible.builtin.raw: vtysh -c 'write memory'
+      when: config_diff.rc != 0
+      changed_when: false
+
+    - name: Verify OSPF neighbors are Full
+      ansible.builtin.raw: vtysh -c 'show ip ospf neighbor json'
+      register: ospf_neighbors
+      changed_when: false
+
+    - name: Show a neighbor summary
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ospf_neighbors.stdout.count('Full') }} Full OSPF adjacencies"

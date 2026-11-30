@@ -1,0 +1,54 @@
+---
+# Gather facts from the FRR routers and save the raw output.
+#
+# Run from labs/05-ansible:
+#   ansible-playbook playbooks/facts.yml
+#
+# The routers have no Python (they are Alpine containers with only an SSH
+# server added), so every task that runs on a router uses ansible.builtin.raw,
+# which needs nothing on the target but a shell. Tasks that run on the
+# control node use the normal modules and are marked delegate_to: localhost.
+- name: Gather facts from the FRR routers
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: Get OSPF neighbors as JSON
+      ansible.builtin.raw: vtysh -c 'show ip ospf neighbor json'
+      register: ospf_neighbors
+      changed_when: false
+
+    - name: Get OSPF interfaces as JSON
+      ansible.builtin.raw: vtysh -c 'show ip ospf interface json'
+      register: ospf_interfaces
+      changed_when: false
+
+    - name: Get the routing table as JSON
+      ansible.builtin.raw: vtysh -c 'show ip route json'
+      register: routes
+      changed_when: false
+
+    - name: Save OSPF neighbors output
+      ansible.builtin.copy:
+        content: "{{ ospf_neighbors.stdout }}"
+        dest: "{{ playbook_dir }}/../outputs/{{ inventory_hostname }}-ospf-neighbors.json"
+        mode: "0644"
+      delegate_to: localhost
+
+    - name: Save OSPF interfaces output
+      ansible.builtin.copy:
+        content: "{{ ospf_interfaces.stdout }}"
+        dest: "{{ playbook_dir }}/../outputs/{{ inventory_hostname }}-ospf-interfaces.json"
+        mode: "0644"
+      delegate_to: localhost
+
+    - name: Save routing table output
+      ansible.builtin.copy:
+        content: "{{ routes.stdout }}"
+        dest: "{{ playbook_dir }}/../outputs/{{ inventory_hostname }}-routes.json"
+        mode: "0644"
+      delegate_to: localhost
+
+    - name: Show a neighbor summary
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ospf_neighbors.stdout.count('Full') }} Full OSPF adjacencies"

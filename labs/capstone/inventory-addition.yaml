@@ -1,0 +1,51 @@
+# Capstone inventory addition.
+#
+# Merge this into inventory/devices.yaml by hand. It is a fragment, not a
+# whole file: add the r4 entry to the `routers:` list, add the new interface
+# and network to r2 and r3, and leave everything else alone.
+#
+# 1. Add r4 to the `routers:` list:
+#    (copy the block below into the list, keeping the same indentation)
+
+- name: r4
+  host: clab-breakingprod-r4
+  role: core
+  loopback: 4.4.4.4/32
+  router_id: 4.4.4.4
+  interfaces:
+    - name: eth1
+      description: to r2
+      address: 10.0.24.2/30
+      ospf: true
+    - name: eth2
+      description: to r3
+      address: 10.0.34.2/30
+      ospf: true
+  ospf_networks:
+    - 10.0.24.0/30
+    - 10.0.34.0/30
+    - 4.4.4.4/32
+
+# 2. Add this interface to r2's `interfaces:` list:
+#    - name: eth3
+#      description: to r4
+#      address: 10.0.24.1/30
+#      ospf: true
+#
+#    And add this network to r2's `ospf_networks:` list:
+#    - 10.0.24.0/30
+
+# 3. Add this interface to r3's `interfaces:` list:
+#    - name: eth4
+#      description: to r4
+#      address: 10.0.34.1/30
+#      ospf: true
+#
+#    And add this network to r3's `ospf_networks:` list:
+#    - 10.0.34.0/30
+
+# 4. Re-render and check the diff:
+#    python3 labs/04-config-as-code/render.py
+#
+#    The diff should show exactly four things: a new r4.conf, and one new
+#    interface plus one new network on each of r2 and r3. Nothing else.

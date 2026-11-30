@@ -1,0 +1,19 @@
+frr defaults traditional
+hostname {{ router.name }}
+log stdout
+!
+{% for iface in router.interfaces %}
+interface {{ iface.name }}
+ description {{ iface.description }}
+ ip address {{ iface.address }}
+!
+{% endfor %}
+interface lo
+ ip address {{ router.loopback }}
+!
+router ospf
+ ospf router-id {{ router.router_id }}
+{% for network in router.ospf_networks %}
+ network {{ network }} area 0
+{% endfor %}
+!

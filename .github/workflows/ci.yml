@@ -23,6 +23,7 @@ jobs:
 
       - name: Validate every YAML file
         run: |
+          python3 -m pip install pyyaml
           python3 -c "
           import glob, sys, yaml
           bad = []

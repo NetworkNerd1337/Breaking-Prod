@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Containerlab
+.clab/
+clab-*.log
+
+# Logs and local outputs
+*.log
+*.retry
+labs/03-netmiko/outputs/
+labs/03-netmiko/facts-report.md
+labs/05-ansible/rendered/
+labs/05-ansible/outputs/
+labs/capstone/verify-report.md
+.ansible/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

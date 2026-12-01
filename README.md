@@ -4,6 +4,17 @@ Learn network automation, Python, and DevOps by breaking things safely.
 
 Breaking Prod is a set of hands-on labs for **novice to intermediate** learners. You build one small network on your laptop, then automate it — piece by piece, lab by lab — until a full change (new router, new config, new code) goes out with nothing done by hand. Every lab runs against real devices. Nothing here is simulated, and nothing here costs money.
 
+## The series
+
+Breaking Prod is the first of six lab series, all with the same formula — one thing, progressively built, on your laptop, free:
+
+- **[Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod)** — network automation, Python, and DevOps (this repo)
+- **[Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday)** — CI/CD and DevOps: ship safely, even on a Friday
+- **[State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion)** — Terraform and infrastructure as code, against LocalStack
+- **[Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station)** — LLM apps: local models, RAG, evals, and prompt-injection defenses
+- **[Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach)** — blue-team detection: Wazuh, Atomic Red Team, and Sigma rules
+- **[CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff)** — Kubernetes: break workloads on purpose, and fix them
+
 ## Who this is for
 
 - Network engineers who configure devices by hand and want to stop.

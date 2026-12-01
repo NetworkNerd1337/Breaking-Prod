@@ -59,6 +59,17 @@ flowchart LR
 
 See [The Reference Network](The-Reference-Network) for the full addressing table and what "healthy" looks like.
 
+## The series
+
+Breaking Prod is the first of six lab series, all with the same formula — one thing, progressively built, on your laptop, free:
+
+- [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod) — network automation, Python, and DevOps (this repo)
+- [Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday) — CI/CD and DevOps: ship safely, even on a Friday
+- [State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion) — Terraform and infrastructure as code, against LocalStack
+- [Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station) — LLM apps: local models, RAG, evals, and prompt-injection defenses
+- [Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach) — blue-team detection: Wazuh, Atomic Red Team, and Sigma rules
+- [CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff) — Kubernetes: break workloads on purpose, and fix them
+
 ## Current state
 
 | Item | State |

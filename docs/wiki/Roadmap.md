@@ -12,7 +12,7 @@ What comes next after v1. Everything here is **planned, not done** — a public 
 
 - **NetBox as source of truth** — replace the YAML inventory with NetBox: devices, IPs, and prefixes live in NetBox, and the labs read from its API instead of a file. Teaches the inventory pattern real teams use.
 - **BGP lab** — add eBGP between the lab network and a fourth router acting as an upstream, then automate a prefix advertisement and watch it propagate. Builds directly on the capstone.
-- **CI/CD pipeline lab** — extend the GitHub Actions workflow from Lab 06 into a real pipeline: render configs on a pull request, post the diff as a comment, apply on merge. The "break prod safely" idea, taken seriously.
+- **CI/CD pipeline lab — delivered as [Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday)** — the pipeline lab now lives in its own repo: GitHub Actions, Docker, staging and prod, canary deploys and rollbacks around a demo app, instead of a network-config pipeline inside Breaking Prod.
 
 ## Later
 

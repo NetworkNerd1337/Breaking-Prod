@@ -73,6 +73,8 @@ Breaking Prod is the first in a series of hands-on labs, all with the same formu
 - [Permission Denied](https://github.com/NetworkNerd1337/Permission-Denied) — Linux fundamentals: a real Ubuntu VM — permissions, processes, services, networking, and scripting
 - [It's Always DNS](https://github.com/NetworkNerd1337/Its-Always-DNS) — DNS and networking: BIND, Unbound, zone files, and troubleshooting by layer
 - [Blind Spot](https://github.com/NetworkNerd1337/Blind-Spot) — Observability: metrics, logs, and traces with Grafana, Prometheus, Loki, and Tempo
+- [Merge Conflict](https://github.com/NetworkNerd1337/Merge-Conflict) — Git and GitHub operations: branching, rebasing, merge conflicts, hooks, and disaster recovery
+- [Works On My Machine](https://github.com/NetworkNerd1337/Works-On-My-Machine) — Self-hosting with Docker: Caddy, a notes app on Postgres, and Uptime Kuma
 
 ## Current state
 

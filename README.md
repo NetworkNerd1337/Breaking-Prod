@@ -6,7 +6,7 @@ Breaking Prod is a set of hands-on labs for **novice to intermediate** learners.
 
 ## The series
 
-Breaking Prod is the first of six lab series, all with the same formula — one thing, progressively built, on your laptop, free:
+Breaking Prod is the first in a series of hands-on labs, all with the same formula — one thing, progressively built, on your laptop, free:
 
 - **[Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod)** — network automation, Python, and DevOps (this repo)
 - **[Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday)** — CI/CD and DevOps: ship safely, even on a Friday
@@ -14,6 +14,8 @@ Breaking Prod is the first of six lab series, all with the same formula — one 
 - **[Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station)** — LLM apps: local models, RAG, evals, and prompt-injection defenses
 - **[Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach)** — blue-team detection: Wazuh, Atomic Red Team, and Sigma rules
 - **[CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff)** — Kubernetes: break workloads on purpose, and fix them
+- **[SELECT * FROM Chaos](https://github.com/NetworkNerd1337/Select-Star-From-Chaos)** — Databases and SQL: Postgres in Docker, from first queries to slow-query fixes and backups
+- **[Permission Denied](https://github.com/NetworkNerd1337/Permission-Denied)** — Linux fundamentals: a real Ubuntu VM — permissions, processes, services, networking, and scripting
 
 ## Who this is for
 

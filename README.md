@@ -16,6 +16,8 @@ Breaking Prod is the first in a series of hands-on labs, all with the same formu
 - **[CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff)** — Kubernetes: break workloads on purpose, and fix them
 - **[SELECT * FROM Chaos](https://github.com/NetworkNerd1337/Select-Star-From-Chaos)** — Databases and SQL: Postgres in Docker, from first queries to slow-query fixes and backups
 - **[Permission Denied](https://github.com/NetworkNerd1337/Permission-Denied)** — Linux fundamentals: a real Ubuntu VM — permissions, processes, services, networking, and scripting
+- **[It's Always DNS](https://github.com/NetworkNerd1337/Its-Always-DNS)** — DNS and networking: BIND, Unbound, zone files, and troubleshooting by layer
+- **[Blind Spot](https://github.com/NetworkNerd1337/Blind-Spot)** — Observability: metrics, logs, and traces with Grafana, Prometheus, Loki, and Tempo
 
 ## Who this is for
 

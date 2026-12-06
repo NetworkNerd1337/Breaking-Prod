@@ -1,4 +1,4 @@
-# Lab 03 — Netmiko
+# Lab 03: Netmiko
 
 ## Objective
 
@@ -15,13 +15,13 @@ answers as JSON, and build a facts report for the whole lab network.
 
 - Lab 02 done: the topology is deployed and OSPF is up
 - Lab 01 done: you know what is in `inventory/devices.yaml`
-- Your SSH key is in place (Lab 00, step 5) — Containerlab installs it into
+- Your SSH key is in place (Lab 00, step 5). Containerlab installs it into
   the routers at deploy time
 
 ## Two things to know before you start
 
 **Netmiko has no FRR device type.** Netmiko 4.8.0 ships 416 device types and
-none of them is FRR (checked — see `VERIFICATION.md` at the repository root).
+none of them is FRR.
 The routers are Linux containers running FRR, so this lab uses Netmiko's
 `linux` device type: SSH in as `root`, which gets a normal Linux shell, and
 run `vtysh -c '...'` for every FRR command. The `admin` user lands directly
@@ -29,7 +29,7 @@ in the vtysh CLI and is for interactive use; automation uses `root`.
 
 **FRR speaks JSON.** Most FRR show commands accept a `json` suffix, for
 example `show ip ospf neighbor json`. The script parses that JSON with
-`json.loads` — no TextFSM templates. No TextFSM template was verified
+`json.loads`: no TextFSM templates. No TextFSM template was verified
 against FRR's output, so this lab does not use one.
 
 ## Steps
@@ -68,7 +68,7 @@ cat labs/03-netmiko/facts-report.md
 
 Compare it with the sample in `expected-output/facts-report-sample.md`. The
 sample shows the report format with values from a three-router OSPF triangle
-like the one Lab 02 builds — it was not produced by a live run, and your
+like the one Lab 02 builds; it was not produced by a live run, and your
 numbers should match its shape, not its exact values.
 
 ### 4. Look at the raw output
@@ -84,7 +84,7 @@ here, not in the script.
 ### 5. Break something (on purpose)
 
 This is a lab for breaking things. On `r2`, stop OSPF from forming on one
-link — log in and shut the interface down:
+link: log in and shut the interface down:
 
 ```bash
 ssh admin@clab-breakingprod-r2

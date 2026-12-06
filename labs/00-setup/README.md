@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 ## Objective
 
@@ -74,7 +74,7 @@ Install it from your distribution's packages if it is missing
 ### 5. Make an SSH key
 
 Containerlab installs your public SSH key into the lab routers, which is how
-Labs 03–05 log in without a password. If you already have a key, skip this:
+Labs 03 to 05 log in without a password. If you already have a key, skip this:
 
 ```bash
 ls ~/.ssh/id_ed25519.pub
@@ -86,7 +86,7 @@ If that file does not exist:
 ssh-keygen -t ed25519 -C "breaking-prod-lab"
 ```
 
-Accept the defaults. A passphrase is fine — your SSH agent will handle it —
+Accept the defaults. A passphrase is fine (your SSH agent will handle it)
 but for the labs, an empty passphrase is simpler.
 
 ### 6. Clone this repository and install the Python packages

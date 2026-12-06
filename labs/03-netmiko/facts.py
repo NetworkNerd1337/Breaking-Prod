@@ -16,14 +16,14 @@ Options:
 Why Netmiko's `linux` device type?
     Netmiko has no FRR device type (checked: 416 device types in Netmiko
     4.8.0, none for FRR). The lab routers are Linux containers running FRR,
-    so this script SSHs in as `root` — a normal Linux shell — and runs
+    so this script SSHs in as `root` (a normal Linux shell) and runs
     `vtysh -c '...'` for every FRR command. The `admin` user lands directly
     in the vtysh CLI and is for interactive use; automation uses `root`.
 
 Why JSON output?
     FRR's show commands accept a `json` suffix, for example
     `show ip ospf neighbor json`. JSON parses cleanly; screen-scraped text
-    does not. No TextFSM templates are used here — FRR's output format is
+    does not. No TextFSM templates are used here. FRR's output format is
     its own, and no template was verified against it.
 """
 

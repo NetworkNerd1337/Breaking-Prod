@@ -14,7 +14,7 @@ Expected neighbor counts for the finished capstone:
     r4: 2 (r2, r3)
 
 Exits 0 only if every router passes. A failure names the router and what
-was wrong — read it, fix the inventory or the config, and run it again.
+was wrong: read it, fix the inventory or the config, and run it again.
 """
 
 import argparse
@@ -76,7 +76,7 @@ def check_router(router, user, key_file):
         return False, (f"expected {expected} OSPF neighbors, "
                        f"found {len(neighbors)}")
     if len(full) != len(neighbors):
-        return False, (f"{len(full)} of {len(neighbors)} neighbors Full — "
+        return False, (f"{len(full)} of {len(neighbors)} neighbors Full, "
                        "wait a minute for OSPF, then re-run")
     return True, f"{len(neighbors)} OSPF neighbors, all Full"
 
@@ -97,9 +97,9 @@ def main():
         try:
             passed, message = check_router(router, args.user, args.key)
         except NetmikoAuthenticationException:
-            passed, message = False, "authentication failed — check your SSH key"
+            passed, message = False, "authentication failed, check your SSH key"
         except NetmikoTimeoutException:
-            passed, message = False, "connection timed out — is the lab deployed?"
+            passed, message = False, "connection timed out, is the lab deployed?"
         status = "PASS" if passed else "FAIL"
         print(f"  [{status}] {router['name']}: {message}")
         results[router["name"]] = passed
@@ -110,7 +110,7 @@ def main():
     if passed_count == len(results):
         print("Capstone network verified.")
         return 0
-    print("Not there yet — fix the failures above and re-run.")
+    print("Not there yet: fix the failures above and re-run.")
     return 1
 
 

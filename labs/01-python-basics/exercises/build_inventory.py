@@ -26,7 +26,7 @@ Rules for the data structure:
 - Every host has: name, host (clab-breakingprod-<name>), address, gateway,
   attached_to.
 
-Run it — it writes my-inventory.yaml in the current directory, so the real
+Run it: it writes my-inventory.yaml in the current directory, so the real
 inventory is untouched until yours matches it:
 
     python3 labs/01-python-basics/exercises/build_inventory.py

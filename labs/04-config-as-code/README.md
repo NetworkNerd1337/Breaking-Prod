@@ -1,4 +1,4 @@
-# Lab 04 — Config as Code
+# Lab 04: Config as Code
 
 ## Objective
 
@@ -74,13 +74,13 @@ All rendered configs match the startup configs.
 The render step also diffs each rendered file against the startup config in
 `labs/02-first-network/configs/`. The template was written to reproduce those
 configs exactly, so the diff is empty. If it is not empty, the template and
-the startup configs disagree — read the diff before going further.
+the startup configs disagree: read the diff before going further.
 
 ### 2. Make a change in the inventory
 
 This is the moment config-as-code earns its keep. Change one thing in
-`inventory/devices.yaml` — for example, add a description to `r1`'s `eth1`,
-or change a router-id — then re-render and look at the diff:
+`inventory/devices.yaml`: for example, add a description to `r1`'s `eth1`,
+or change a router-id: then re-render and look at the diff:
 
 ```bash
 python3 labs/04-config-as-code/render.py
@@ -102,7 +102,7 @@ For each router, the script:
    they match, it does nothing and says so.
 2. If they differ, it prints the diff, uploads the rendered file to the
    router, and applies it with `vtysh -f`.
-3. Verifies OSPF afterwards — every neighbor must be `Full`.
+3. Verifies OSPF afterwards: every neighbor must be `Full`.
 4. Saves the running config with `write memory`.
 
 Then persist the change so the next deploy keeps it:
@@ -115,7 +115,7 @@ containerlab save -t labs/02-first-network/topology.clab.yml
 
 Revert your inventory edit, re-render, and push again. The diff now shows
 the change being removed, and the network returns to where it was. That
-round trip — change, push, verify, revert — is the whole workflow, and it is
+round trip: change, push, verify, revert, is the whole workflow, and it is
 what Lab 06 turns into a Git habit.
 
 ## Before and after
@@ -123,7 +123,7 @@ what Lab 06 turns into a Git habit.
 Before this lab, a config change meant logging into three routers and typing
 the same thing three times, hoping you typed it the same way each time.
 After it, a config change means editing one file, reading one diff, and
-running one command — and the diff is the same on every router.
+running one command: and the diff is the same on every router.
 
 ## Expected output
 

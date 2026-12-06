@@ -14,7 +14,7 @@ Run from the repository root:
 The diff should be empty: the template is written to reproduce the startup
 configs exactly. If it is not empty, the template and the startup configs
 disagree, and the diff tells you where. The script exits non-zero when any
-diff exists — that is how you know to look. A router with no Lab 02 startup
+diff exists: that is how you know to look. A router with no Lab 02 startup
 config (a new router, as in the capstone) is reported and skipped, not
 treated as a failure.
 """
@@ -58,7 +58,7 @@ def main():
         if not startup_path.exists():
             print(
                 f"{router['name']}: no Lab 02 startup config to compare "
-                "against (new router — expected in the capstone)."
+                "against (new router: expected in the capstone)."
             )
             continue
         startup = startup_path.read_text()
@@ -79,7 +79,7 @@ def main():
 
     print(f"\nRendered {len(inventory['routers'])} configs to {rendered_dir}")
     if differences:
-        print(f"{differences} router(s) differ — see the diff above.")
+        print(f"{differences} router(s) differ, see the diff above.")
         return 1
     print("All rendered configs match the startup configs.")
     return 0

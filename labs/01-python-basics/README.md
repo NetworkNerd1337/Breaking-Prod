@@ -1,4 +1,4 @@
-# Lab 01 — Python Basics
+# Lab 01: Python Basics
 
 ## Objective
 
@@ -8,8 +8,8 @@ inventory every later lab reads.
 ## What you will learn
 
 - Variables, strings, and f-strings
-- Lists and dictionaries — the shape of every inventory you will ever write
-- Loops and functions — doing the same thing once per device
+- Lists and dictionaries: the shape of every inventory you will ever write
+- Loops and functions: doing the same thing once per device
 - Reading JSON and YAML files
 
 ## Prerequisites
@@ -31,7 +31,7 @@ python3 labs/01-python-basics/examples/03_loops_functions.py
 python3 labs/01-python-basics/examples/04_reading_files.py
 ```
 
-**Example 1 — variables** prints:
+**Example 1: variables** prints:
 
 ```text
 hostname: r1
@@ -45,7 +45,7 @@ shouty hostname: R1
 A /30 has 4 addresses, 2 usable.
 ```
 
-**Example 2 — lists and dicts** prints:
+**Example 2: lists and dicts** prints:
 
 ```text
 interfaces: ['eth1', 'eth2', 'eth3']
@@ -59,7 +59,7 @@ r1 role: not set
 r1 eth1 address: 10.0.12.1/30
 ```
 
-**Example 3 — loops and functions** prints:
+**Example 3: loops and functions** prints:
 
 ```text
 r1: loopback 1.1.1.1/32
@@ -75,7 +75,7 @@ routers in 1.x: ['r1']
 routers in 2.x: ['r2']
 ```
 
-**Example 4 — reading files** reads the finished inventory and prints:
+**Example 4: reading files** reads the finished inventory and prints:
 
 ```text
 JSON: r1 has 2 neighbors.
@@ -92,7 +92,7 @@ hosts in the inventory:
 ### 2. Do the exercise: build the inventory
 
 Open `exercises/build_inventory.py`. It builds the inventory for `r1` only.
-Extend it to the full lab network — the file tells you exactly what to add:
+Extend it to the full lab network; the file tells you exactly what to add:
 
 - `r2` and `r3`, in the same shape as `r1`
 - `h1` and `h2`, each with name, host, address, gateway, and which router it
@@ -112,7 +112,7 @@ diff my-inventory.yaml inventory/devices.yaml
 ```
 
 No output from `diff` means your inventory matches. A finished solution is in
-`solutions/build_inventory.py` — try it yourself first; the solution is there
+`solutions/build_inventory.py`: try it yourself first; the solution is there
 when you are stuck, not as the first thing to read.
 
 ### 3. Understand the inventory
@@ -120,11 +120,11 @@ when you are stuck, not as the first thing to read.
 Open `inventory/devices.yaml`. Every later lab reads this file, so know what
 is in it:
 
-- `lab_name` — the Containerlab lab name, `breakingprod`
-- `routers` — one entry per router: name, SSH host, role, loopback,
+- `lab_name`: the Containerlab lab name, `breakingprod`
+- `routers`: one entry per router: name, SSH host, role, loopback,
   router-id, interfaces (name, description, address, whether OSPF runs on
   it), and the networks OSPF advertises
-- `hosts` — one entry per host: name, SSH host, address, gateway, and which
+- `hosts`: one entry per host: name, SSH host, address, gateway, and which
   router it is attached to
 
 When the capstone adds a fourth router, this is the file that changes.

@@ -1,6 +1,6 @@
 # Network facts report
 
-> Example output — this shows the report format, with values from a
+> Example output: this shows the report format, with values from a
 > three-router OSPF triangle like the one Lab 02 builds. It was **not**
 > produced by a live run (no Docker daemon was available when it was
 > written). Your run will produce the same shape with your routers' values.

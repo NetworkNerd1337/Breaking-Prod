@@ -1,9 +1,9 @@
-# Lab 06 — Git & CI
+# Lab 06: Git & CI
 
 ## Objective
 
 Put the network under version control, make a change on a branch, let CI
-check it, and learn to break things safely — because the lab is where
+check it, and learn to break things safely, because the lab is where
 breaking things is free.
 
 ## What you will learn
@@ -14,9 +14,9 @@ breaking things is free.
 
 ## Prerequisites
 
-- Labs 00–05 done, or at least Lab 04: you can render and push configs
+- Labs 00 to 05 done, or at least Lab 04: you can render and push configs
 - A GitHub account and a fork of this repository, if you want to open a
-  pull request (optional — everything else works locally)
+  pull request (optional: everything else works locally)
 
 ## Steps
 
@@ -25,11 +25,11 @@ breaking things is free.
 Open `.github/workflows/ci.yml` at the repository root. It runs on every
 push and pull request, and it does three things:
 
-1. **Compile every Python file** — `python3 -m py_compile` on all `*.py`
+1. **Compile every Python file**: `python3 -m py_compile` on all `*.py`
    files. A syntax error fails the build before it reaches a router.
-2. **Validate every YAML file** — `yaml.safe_load` on all `*.yml` and
+2. **Validate every YAML file**: `yaml.safe_load` on all `*.yml` and
    `*.yaml` files. A broken topology file or inventory fails the build.
-3. **Syntax-check every shell script** — `bash -n` on all `*.sh` files.
+3. **Syntax-check every shell script**: `bash -n` on all `*.sh` files.
 
 That is all it does, and that is the point: CI catches the cheap mistakes
 automatically, so humans spend their review time on the change itself.
@@ -48,7 +48,7 @@ Never change the network from `main` directly. Make a branch:
 git checkout -b change/r1-eth1-description
 ```
 
-Change one thing in `inventory/devices.yaml` — for example, the description
+Change one thing in `inventory/devices.yaml`, for example, the description
 on `r1`'s `eth1`. Then render and look at the diff, exactly as in Lab 04:
 
 ```bash
@@ -57,7 +57,7 @@ git diff
 ```
 
 The `git diff` shows two things: your inventory change, and the rendered
-config that changed because of it. Review both. Commit them together — the
+config that changed because of it. Review both. Commit them together; the
 inventory and the configs it renders are one change:
 
 ```bash
@@ -69,7 +69,7 @@ git push -u origin change/r1-eth1-description
 ### 3. Break something on purpose
 
 This is the "break prod safely" lesson. On a new branch, make a change that
-is wrong — for example, change one of `r1`'s OSPF network statements in the
+is wrong: for example, change one of `r1`'s OSPF network statements in the
 inventory to a network that does not exist, `10.99.99.0/30`:
 
 ```bash
@@ -89,7 +89,7 @@ Do not fix the routers by hand. Revert the commit:
 git revert HEAD
 ```
 
-That creates a new commit that undoes the bad one — the history shows both
+That creates a new commit that undoes the bad one; the history shows both
 the mistake and the fix, which is exactly what you want in a shared
 repository. Re-render, push, and re-run the facts report:
 
@@ -111,7 +111,7 @@ git checkout main
 git branch -D break/ospf-wrong-network change/r1-eth1-description
 ```
 
-If you pushed the good branch to your fork, open a pull request — the CI
+If you pushed the good branch to your fork, open a pull request; the CI
 workflow will run on it, and you will see the same three checks pass there
 that you ran locally.
 
@@ -129,5 +129,5 @@ that you ran locally.
 - [ ] You made the change on a branch, not on `main`
 - [ ] The CI checks pass locally before you push
 - [ ] The deliberate break was visible in the facts report
-- [ ] The revert — not a manual fix — restored the network, and the facts
+- [ ] The revert: not a manual fix, restored the network, and the facts
       report proves it

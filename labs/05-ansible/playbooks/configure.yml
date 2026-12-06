@@ -13,12 +13,12 @@
 #      `vtysh -f` and saved with `write memory`.
 #
 # Why raw, not the usual modules?
-#   The routers are Alpine containers with only an SSH server added — no
+#   The routers are Alpine containers with only an SSH server added; no
 #   Python. Ansible's normal modules (command, copy, template run against a
 #   host) need Python on the target, so they cannot work here. `raw` runs a
 #   command over SSH and needs nothing on the target. Template rendering
 #   happens on the control node (delegate_to: localhost), where Python does
-#   exist. See VERIFICATION.md at the repository root.
+#   exist.
 - name: Configure FRR routers from the inventory
   hosts: routers
   gather_facts: false

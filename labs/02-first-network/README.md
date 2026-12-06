@@ -1,8 +1,8 @@
-# Lab 02 — First Network
+# Lab 02: First Network
 
 ## Objective
 
-Deploy the reference topology — three FRR routers and two Linux hosts — and
+Deploy the reference topology: three FRR routers and two Linux hosts, and
 prove it works by passing traffic across it.
 
 ## What you will learn
@@ -43,7 +43,7 @@ points at the FRR configuration each router boots with (in `configs/`), and
 Two things to notice in the file:
 
 - The routers use `kind: frr` and the image
-  `quay.io/frrouting/frr:containerlab-10.7.1` — the official containerlab
+  `quay.io/frrouting/frr:containerlab-10.7.1`: the official containerlab
   image from Quay. It is not on Docker Hub.
 - The hosts are plain `alpine:3.20` Linux containers. Their addresses and
   default routes are set by `exec` commands in the topology file, so the lab
@@ -73,7 +73,7 @@ containers and wires the links. It takes under a minute.
 containerlab inspect -t labs/02-first-network/topology.clab.yml
 ```
 
-Example output — from the Containerlab documentation; your container IDs,
+Example output: from the Containerlab documentation; your container IDs,
 image digests, and management IPs will differ:
 
 ```text
@@ -89,7 +89,7 @@ image digests, and management IPs will differ:
 ```
 
 All five nodes should say `running`. The IPv4 addresses are the management
-addresses — how you SSH to the routers. Write them down, or get them as JSON
+addresses: how you SSH to the routers. Write them down, or get them as JSON
 any time with:
 
 ```bash
@@ -107,7 +107,7 @@ ssh admin@clab-breakingprod-r1
 ```
 
 The password is `admin`, unless you changed the node's credentials. Your SSH
-key works too — Containerlab installs your public key into the nodes at
+key works too: Containerlab installs your public key into the nodes at
 deploy time.
 
 Once in, look at OSPF:
@@ -117,7 +117,7 @@ r1# show ip ospf neighbor
 ```
 
 You should see two neighbors, one per link, both in state `Full`. If a
-neighbor is missing, wait thirty seconds and look again — OSPF takes a
+neighbor is missing, wait thirty seconds and look again. OSPF takes a
 moment to form adjacencies after boot.
 
 ### 5. Ping across the network
@@ -158,12 +158,12 @@ ssh admin@clab-breakingprod-r1 'vtysh -c "show ip route ospf json"'
 ```
 
 Every router should know every loopback and every host subnet. If `h1` can
-ping `h2`, this is already true — but look anyway, because reading a routing
+ping `h2`, this is already true, but look anyway, because reading a routing
 table is a skill of its own.
 
 ### 7. Leave the lab running
 
-Do not destroy the lab when you finish. Labs 03–06 use this same deployment.
+Do not destroy the lab when you finish. Labs 03 to 06 use this same deployment.
 When you are done for the day, leave it up; when you come back, deploy again
 and you are back where you left it. To tear it down for good:
 

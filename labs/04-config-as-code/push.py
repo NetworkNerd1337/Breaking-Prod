@@ -19,8 +19,8 @@ Options:
 
 How a config gets onto a router
     There is no file copy in this script. The rendered config is sent as a
-    shell heredoc — `cat > /tmp/r1.conf <<'BP_EOF'` followed by the config
-    text — over the same Netmiko `linux` connection Lab 03 uses. Then
+    shell heredoc: `cat > /tmp/r1.conf <<'BP_EOF'` followed by the config
+    text: over the same Netmiko `linux` connection Lab 03 uses. Then
     `vtysh -f /tmp/r1.conf` tells FRR to execute the file as CLI commands.
     That is the whole deploy: one file, one command, no agent on the router.
 
@@ -28,7 +28,7 @@ How the diff works
     The script fetches `show running-config`, strips the header lines FRR
     adds ("Building configuration...", "Current configuration:"), the "!"
     separators, blank lines, and the `line vty` section FRR adds to the
-    running config but which is not part of the file — then compares what
+    running config but which is not part of the file; then compares what
     is left, line by line, with the rendered file. This is a simplified
     diff: it catches real changes and ignores FRR's own formatting. If it
     ever reports a difference you do not expect, read the printed diff
@@ -139,7 +139,7 @@ def push_router(router, rendered_text, user, key_file):
         print(f"  {router['name']}: {len(full)} of {len(neighbors)} "
               "OSPF neighbors Full after push")
         if len(neighbors) == 0 or len(full) != len(neighbors):
-            return "pushed, but not all OSPF neighbors are Full — check the router"
+            return "pushed, but not all OSPF neighbors are Full, check the router"
 
         connection.send_command("vtysh -c 'write memory'")
         return "pushed and saved"
@@ -170,7 +170,7 @@ def main():
     for router in routers:
         rendered_path = rendered_dir / f"{router['name']}.conf"
         if not rendered_path.exists():
-            print(f"{router['name']}: {rendered_path} does not exist — "
+            print(f"{router['name']}: {rendered_path} does not exist, "
                   "run render.py first.")
             results[router["name"]] = "missing rendered config"
             continue
@@ -180,9 +180,9 @@ def main():
                 router, rendered_path.read_text(), args.user, args.key
             )
         except NetmikoAuthenticationException:
-            status = "authentication failed — check your SSH key (Lab 00, step 5)"
+            status = "authentication failed, check your SSH key (Lab 00, step 5)"
         except NetmikoTimeoutException:
-            status = "connection timed out — is the lab deployed? (Lab 02)"
+            status = "connection timed out, is the lab deployed? (Lab 02)"
         print(f"  {router['name']}: {status}")
         results[router["name"]] = status
 

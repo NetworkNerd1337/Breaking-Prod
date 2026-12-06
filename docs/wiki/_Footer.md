@@ -1,1 +1,1 @@
-Breaking Prod is free and not for sale. Apache License 2.0. Edit these pages in `docs/wiki/` — see [Maintaining This Wiki](Maintaining-This-Wiki).
+Breaking Prod is free and not for sale. Apache License 2.0. Part of the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/). These pages come from `docs/wiki/` in the repo; see [Maintaining This Wiki](Maintaining-This-Wiki).

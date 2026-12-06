@@ -1,4 +1,4 @@
-# Lab 05 — Ansible
+# Lab 05: Ansible
 
 ## Objective
 
@@ -19,16 +19,15 @@ the second run changes nothing.
 
 ## Why `raw`?
 
-Ansible's usual modules — `command`, `copy`, `template` run against a
-host — need Python on the target machine. The lab routers are Alpine
+Ansible's usual modules: `command`, `copy`, `template` run against a
+host: need Python on the target machine. The lab routers are Alpine
 containers with only an SSH server added; there is no Python on them
-(verified from the image Dockerfile — see `VERIFICATION.md` at the
-repository root). So every task that runs on a router in this lab uses
+(check the image Dockerfile if you don't believe me). So every task that runs on a router in this lab uses
 `ansible.builtin.raw`, which sends a command over SSH and needs nothing on
 the target but a shell. Template rendering happens on the control node
 (`delegate_to: localhost`), where Python does exist.
 
-This is not a limitation to work around — it is the lesson. Automation
+This is not a limitation to work around; it is the lesson. Automation
 tools assume things about their targets. Part of the job is finding out
 what is actually true about yours.
 
@@ -41,7 +40,7 @@ Open `inventory.ini`. The routers are addressed by their Containerlab names
 machine's `/etc/hosts` at deploy time. If a name does not resolve, replace
 it with the management IP from `containerlab inspect`.
 
-The rich data — interfaces, addresses, OSPF networks — is not duplicated
+The rich data: interfaces, addresses, OSPF networks, is not duplicated
 here. The playbooks load it from the shared `inventory/devices.yaml` with
 `vars_files`, so there is still one source of truth.
 
@@ -77,8 +76,8 @@ no changes on the apply step.
 
 ### 4. Prove idempotency
 
-Change something in `inventory/devices.yaml` — for example, the description
-on `r1`'s `eth1` — and run the playbook. The apply step should report
+Change something in `inventory/devices.yaml`, for example, the description
+on `r1`'s `eth1`: and run the playbook. The apply step should report
 `changed` on `r1` only. Then run it again, without changing anything:
 
 ```bash
@@ -86,7 +85,7 @@ ansible-playbook playbooks/configure.yml
 ansible-playbook playbooks/configure.yml
 ```
 
-Example output of the second run — from the playbook's shape; your
+Example output of the second run, from the playbook's shape; your
 playbook names and task counts will match, your hostnames will be the same:
 
 ```text

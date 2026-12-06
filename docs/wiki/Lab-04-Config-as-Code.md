@@ -1,12 +1,12 @@
-# Lab 04 — Config as Code
+# Lab 04: Config as Code
 
 Stop typing configuration into routers. Render it from the inventory with a template, check the difference before you push, and push it with a script.
 
-> **Purpose:** a config change becomes one edit, one diff, one command — and you see the diff before touching a router.
+> **Purpose:** a config change becomes one edit, one diff, one command, and you see the diff before touching a router.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| 1–2 hours | Novice–intermediate | Lab 02 done (topology deployed); Lab 03 done (you have talked to the routers with Netmiko); Lab 01 done. |
+| 1 to 2 hours | Novice to intermediate | Lab 02 done (topology deployed); Lab 03 done (you have talked to the routers with Netmiko); Lab 01 done. |
 
 ## What it teaches
 
@@ -27,8 +27,8 @@ The complete steps live in the repository: [labs/04-config-as-code/README.md](ht
 
 ## Common gotchas
 
-- **The first render shows a diff.** The template was written to reproduce the startup configs exactly, so the diff should be empty. If it is not, the template and the startup configs disagree — read the diff before going further.
+- **The first render shows a diff.** The template was written to reproduce the startup configs exactly, so the diff should be empty. If it is not, the template and the startup configs disagree, read the diff before going further.
 - **The change does not survive a redeploy.** `push.py` applies the config to the running router; persist it with `containerlab save -t labs/02-first-network/topology.clab.yml` so the next deploy keeps it.
-- **Before and after.** Before this lab, a config change meant logging into three routers and typing the same thing three times, hoping you typed it the same way each time. After it, a config change means editing one file, reading one diff, and running one command — and the diff is the same on every router.
+- **Before and after.** Before this lab, a config change meant logging into three routers and typing the same thing three times, hoping you typed it the same way each time. After it, a config change means editing one file, reading one diff, and running one command, and the diff is the same on every router.
 
-**Next:** [Lab 05 — Ansible](Lab-05-Ansible)
+**Next:** [Lab 05: Ansible](Lab-05-Ansible)

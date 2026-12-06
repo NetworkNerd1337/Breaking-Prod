@@ -35,9 +35,9 @@ Then compare yours with the finished inventory:
 
     diff my-inventory.yaml inventory/devices.yaml
 
-A finished solution is in labs/01-python-basics/solutions/build_inventory.py.
-Try it yourself first; the solution is there when you are stuck, not as the
-first thing to read.
+If you get stuck, a finished solution is on the solutions branch:
+https://github.com/NetworkNerd1337/Breaking-Prod/tree/solutions/labs/01-python-basics/solutions
+Try it yourself first.
 """
 
 from pathlib import Path

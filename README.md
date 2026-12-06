@@ -52,7 +52,7 @@ The labs follow one spine; the same network, progressively automated:
 | [06: Git & CI](labs/06-git-ci/README.md) | Version the configs; break something and revert it | Git workflow, GitHub Actions, safe failure |
 | [Capstone](labs/capstone/README.md) | Add a fourth router using only automation | Everything, end to end |
 
-Each lab is self-contained: its own README, its own files, and a "Check your work" section so you know when you are done.
+Each lab is self-contained: its own README, its own files, and a closing check so you know when you are done.
 
 ## Prerequisites
 

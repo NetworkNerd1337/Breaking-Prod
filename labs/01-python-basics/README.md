@@ -1,21 +1,10 @@
 # Lab 01: Python Basics
 
-## Objective
+Learn the Python a network engineer actually uses, and build the device inventory every later lab reads.
 
-Learn the Python a network engineer actually uses, and build the device
-inventory every later lab reads.
+Expect variables, strings and f-strings; lists and dictionaries (the shape of every inventory you'll ever write); loops and functions, for doing the same thing once per device; and reading JSON and YAML files.
 
-## What you will learn
-
-- Variables, strings, and f-strings
-- Lists and dictionaries: the shape of every inventory you will ever write
-- Loops and functions: doing the same thing once per device
-- Reading JSON and YAML files
-
-## Prerequisites
-
-- Lab 00 done: Python 3.11+, virtual environment activated, packages installed
-- No Python experience assumed
+All you need is Lab 00 done: Python 3.11+, the virtual environment activated, the packages installed. No Python experience assumed.
 
 ## Steps
 
@@ -111,9 +100,8 @@ Then compare yours with the finished inventory:
 diff my-inventory.yaml inventory/devices.yaml
 ```
 
-No output from `diff` means your inventory matches. A finished solution is in
-`solutions/build_inventory.py`: try it yourself first; the solution is there
-when you are stuck, not as the first thing to read.
+No output from `diff` means your inventory matches. Stuck? A finished solution
+lives on the [`solutions` branch](https://github.com/NetworkNerd1337/Breaking-Prod/tree/solutions/labs/01-python-basics/solutions). Try it yourself first, though.
 
 ### 3. Understand the inventory
 
@@ -129,12 +117,12 @@ is in it:
 
 When the capstone adds a fourth router, this is the file that changes.
 
-## Expected output
+## What you should see
 
 - Each example script runs without errors and prints the output shown above.
 - `diff my-inventory.yaml inventory/devices.yaml` prints nothing.
 
-## Check your work
+## How to tell you're done
 
 - [ ] All four example scripts run and their output matches what is shown here
 - [ ] Your `my-inventory.yaml` matches `inventory/devices.yaml`

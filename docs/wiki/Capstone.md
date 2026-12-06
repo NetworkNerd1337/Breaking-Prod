@@ -2,11 +2,7 @@
 
 Grow the network from three routers to four, using only automation: an inventory change, a rendered config, and a script. No typing into a router.
 
-> **Purpose:** prove the whole spine; the inventory is the source of truth, and a network change is a data change.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | Labs 00 to 06 done. You have deployed the reference topology, rendered configs, pushed them, run Ansible, and reverted a bad change with Git. |
+Plan on 1 to 2 hours, with Labs 00 to 06 behind you: you've deployed the reference topology, rendered configs, pushed them, run Ansible and reverted a bad change with Git. The point is to prove the inventory really is the source of truth, and that a network change is just a data change.
 
 ## What it proves
 
@@ -18,11 +14,11 @@ Grow the network from three routers to four, using only automation: an inventory
 
 Add `r4` to the network: it connects to `r2` (`10.0.24.0/30`) and to `r3` (`10.0.34.0/30`), loopback `4.4.4.4/32`, router-id `4.4.4.4`, OSPF area 0. `r2` gains `eth3` (`10.0.24.1/30`); `r3` gains `eth4` (`10.0.34.1/30`).
 
-## Full steps
+## The steps
 
 The complete steps live in the repository: [labs/capstone/README.md](https://github.com/NetworkNerd1337/Breaking-Prod/blob/main/labs/capstone/README.md). The short version: merge `labs/capstone/inventory-addition.yaml` into `inventory/devices.yaml`, render and read the diff, commit on a branch, destroy the Lab 02 deployment and deploy `labs/capstone/topology.clab.yml`, push the configs, then run `python3 labs/capstone/verify.py`.
 
-## What success looks like
+## Done when
 
 - The render diff shows only the four expected changes: a new `r4.conf`, and one new interface plus one new network on each of `r2` and `r3`.
 - The capstone topology deploys with all six nodes `running`.
@@ -30,7 +26,7 @@ The complete steps live in the repository: [labs/capstone/README.md](https://git
 - `h1` can still ping `h2`.
 - You can explain, without looking, which file you changed to add a router, and why no other file needed changing.
 
-## Common gotchas
+## Snags
 
 - **The render diff shows more than four changes.** Your inventory edit is wrong, fix it before you go further.
 - **`render.py` exits non-zero.** That is expected here; the diff is the point. It also reports that `r4` has no Lab 02 startup config to compare against, which is expected for a new router.

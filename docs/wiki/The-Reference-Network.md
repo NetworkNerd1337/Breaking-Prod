@@ -2,11 +2,7 @@
 
 The one network every lab uses. Three FRRouting routers in a triangle, two Linux hosts, built once in [Lab 02: First Network](Lab-02-First-Network) and automated by every lab after it.
 
-> **Purpose:** know exactly what you are automating before you automate it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 15 minutes | Novice | Nothing |
+A 15 minute read, no prerequisites. Know exactly what you're automating before you automate it.
 
 ## Diagram
 

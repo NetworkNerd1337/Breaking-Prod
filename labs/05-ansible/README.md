@@ -1,21 +1,10 @@
 # Lab 05: Ansible
 
-## Objective
+Configure the routers with an Ansible playbook, then run it twice and prove the second run changes nothing.
 
-Configure the routers with an Ansible playbook, then run it twice and prove
-the second run changes nothing.
+You'll meet Ansible inventory, playbooks and tasks, find out why these routers need `raw` instead of the usual modules, and see idempotency up close. That's the property that makes automation safe to re-run.
 
-## What you will learn
-
-- Ansible inventory, playbooks, and tasks
-- Why the routers need `raw` instead of the usual modules
-- Idempotency: the property that makes automation safe to re-run
-
-## Prerequisites
-
-- Lab 02 done: the topology is deployed
-- Lab 04 done: you understand the template and the rendered configs
-- Ansible installed (`pip install -r requirements.txt` in Lab 00)
+Prerequisites: Lab 02 (topology deployed), Lab 04 (you understand the template and the rendered configs), and Ansible installed (`pip install -r requirements.txt` in Lab 00).
 
 ## Why `raw`?
 
@@ -77,7 +66,7 @@ no changes on the apply step.
 ### 4. Prove idempotency
 
 Change something in `inventory/devices.yaml`, for example, the description
-on `r1`'s `eth1`: and run the playbook. The apply step should report
+on `r1`'s `eth1`, and run the playbook. The apply step should report
 `changed` on `r1` only. Then run it again, without changing anything:
 
 ```bash
@@ -107,7 +96,7 @@ run once more to put the network back.
 - `configure.yml` reports `changed=0` on every router on a second,
   unchanged run
 
-## Check your work
+## Did it work?
 
 - [ ] `facts.yml` runs clean and the outputs parse as JSON
 - [ ] After an inventory change, `configure.yml` changes only the affected

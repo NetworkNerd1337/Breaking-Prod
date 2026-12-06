@@ -1,22 +1,14 @@
 # Lab 03: Netmiko
 
-## Objective
+Talk to the routers from Python: run show commands over SSH, parse the answers as JSON, and build a facts report for the whole lab network.
 
-Talk to the routers from Python: run show commands over SSH, parse the
-answers as JSON, and build a facts report for the whole lab network.
+Here's what you pick up. How Netmiko opens an SSH connection and runs commands. Why JSON output beats screen-scraping, and how to parse it defensively. How to save raw output so a report is always reproducible.
 
-## What you will learn
+You need three things in place:
 
-- How Netmiko opens an SSH connection and runs commands
-- Why JSON output beats screen-scraping, and how to parse it defensively
-- How to save raw output so a report is always reproducible
-
-## Prerequisites
-
-- Lab 02 done: the topology is deployed and OSPF is up
-- Lab 01 done: you know what is in `inventory/devices.yaml`
-- Your SSH key is in place (Lab 00, step 5). Containerlab installs it into
-  the routers at deploy time
+- Lab 02 done, with the topology deployed and OSPF up
+- Lab 01 done, so you know what's in `inventory/devices.yaml`
+- Your SSH key from Lab 00, step 5 (Containerlab installs it into the routers at deploy time)
 
 ## Two things to know before you start
 
@@ -105,13 +97,13 @@ Re-run the script once more and confirm the report is whole again. This is
 the whole point of a facts report: it tells you the network changed before
 anyone complains about it.
 
-## Expected output
+## What you should see
 
 On a healthy lab, the report lists 3 of 3 routers, each with 2 OSPF
 neighbors in state `Full`, and routes learned via OSPF on every router.
 `outputs/` holds 12 files (4 commands × 3 routers).
 
-## Check your work
+## Before you move on
 
 - [ ] `facts.py` exits 0 and writes `facts-report.md`
 - [ ] Every router shows 2 OSPF neighbors, both `Full`

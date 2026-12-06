@@ -2,13 +2,9 @@
 
 Install everything the later labs need, and prove each piece works before you depend on it.
 
-> **Purpose:** a working toolchain, verified; not assumed.
+About 30 minutes, novice level. You need a Linux machine (or Windows with WSL2), internet access and a user that can use `sudo`. When you're done you have a toolchain that's been verified, not assumed.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 30 minutes | Novice | A Linux machine (or Windows with WSL2), internet access, a user account that can use `sudo` |
-
-## What it teaches
+## What you'll pick up
 
 - What the Breaking Prod toolchain is and why each piece is there: Docker runs the routers and hosts as containers; Containerlab turns a YAML file into a running network; Python is the automation language; Git is how changes are tracked.
 - How to install Docker, Containerlab, Python 3.11 or later, and Git.
@@ -18,7 +14,7 @@ Install everything the later labs need, and prove each piece works before you de
 
 The complete steps live in the repository: [labs/00-setup/README.md](https://github.com/NetworkNerd1337/Breaking-Prod/blob/main/labs/00-setup/README.md). The short version: install Docker and confirm `docker run --rm hello-world` prints `Hello from Docker!`; install Containerlab with the official script; confirm Python 3.11+; clone the repo; create a virtual environment and `pip install -r requirements.txt`; then run `bash labs/00-setup/check-env.sh`.
 
-## What success looks like
+## Done when
 
 The check script prints one line per item, then a summary. On a ready machine every line says PASS and it ends with:
 
@@ -29,7 +25,7 @@ Your machine is ready for Lab 01.
 
 The exact versions will differ on your machine. What matters is that every line says PASS. A FAIL line tells you what to fix and usually how.
 
-## Common gotchas
+## Snags
 
 - **Docker permission error on `hello-world`.** The group change from install time has not taken effect yet. Log out and back in, then try again.
 - **The virtual environment is not active.** Keep it activated whenever you run a lab script. If your shell prompt does not show `(.venv)`, run `source .venv/bin/activate` again.

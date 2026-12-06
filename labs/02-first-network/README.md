@@ -1,20 +1,10 @@
 # Lab 02: First Network
 
-## Objective
+Deploy the reference topology (three FRR routers and two Linux hosts) and prove it works by passing traffic across it.
 
-Deploy the reference topology: three FRR routers and two Linux hosts, and
-prove it works by passing traffic across it.
+Along the way you'll see what a Containerlab topology file is, how FRR startup configuration works, and how to verify a network: inspect it, log in, ping, check OSPF.
 
-## What you will learn
-
-- What a Containerlab topology file is
-- How FRR startup configuration works
-- How to verify a network: inspect, log in, ping, check OSPF
-
-## Prerequisites
-
-- Lab 00 done: Docker and Containerlab installed and verified
-- Lab 01 done: you know what is in `inventory/devices.yaml`
+Before you start, finish Lab 00 (Docker and Containerlab installed and verified) and Lab 01 (you know what's in `inventory/devices.yaml`).
 
 ## The topology
 
@@ -171,14 +161,14 @@ and you are back where you left it. To tear it down for good:
 containerlab destroy -t labs/02-first-network/topology.clab.yml
 ```
 
-## Expected output
+## What you should see
 
 - `containerlab inspect` shows five nodes, all `running`
 - `show ip ospf neighbor` on each router shows two neighbors in state `Full`
 - `ping -c 4 10.0.3.10` from `h1` shows `0% packet loss`
 - `traceroute` from `h1` to `h2` goes through `10.0.1.1` then `10.0.3.1`
 
-## Check your work
+## Did it work?
 
 - [ ] All five containers are `running`
 - [ ] Each router has two OSPF neighbors, both `Full`

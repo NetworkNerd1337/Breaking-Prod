@@ -2,13 +2,9 @@
 
 Deploy the reference topology: three FRR routers and two Linux hosts, and prove it works by passing traffic across it.
 
-> **Purpose:** a real network on your laptop, and the skill of verifying it.
+About an hour, novice level. Do Labs 00 and 01 first: Docker and Containerlab installed and verified, and you know what's in `inventory/devices.yaml`. You come out with a real network on your laptop and the habit of verifying it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 00 done (Docker and Containerlab installed and verified); Lab 01 done (you know what is in `inventory/devices.yaml`). |
-
-## What it teaches
+## What you'll pick up
 
 - What a Containerlab topology file is: the `nodes` section says what each device is, `startup-config` points at the FRR configuration each router boots with, and `links` wires the interfaces together like cables.
 - How FRR startup configuration works.
@@ -29,18 +25,18 @@ flowchart TB
 
 Full details: addressing table, what each node runs, and what "healthy" looks like, are on [The Reference Network](The-Reference-Network).
 
-## Full steps
+## Walkthrough
 
 The complete steps live in the repository: [labs/02-first-network/README.md](https://github.com/NetworkNerd1337/Breaking-Prod/blob/main/labs/02-first-network/README.md). The short version: pull the images, `containerlab deploy -t labs/02-first-network/topology.clab.yml`, inspect it, log in to a router and check OSPF, then ping `h2` from `h1`.
 
-## What success looks like
+## Done when
 
 - `containerlab inspect` shows five nodes, all `running`.
 - `show ip ospf neighbor` on each router shows two neighbors in state `Full`.
 - `ping -c 4 10.0.3.10` from `h1` shows `0% packet loss`.
 - `traceroute` from `h1` to `h2` goes through `10.0.1.1` then `10.0.3.1`, and you can explain why the ping TTL is 62.
 
-## Common gotchas
+## Snags
 
 - **The FRR image is on Quay, not Docker Hub.** Pull `quay.io/frrouting/frr:containerlab-10.7.1`. Looking for it on Docker Hub will fail.
 - **A neighbor is missing.** OSPF takes a moment to form adjacencies after boot. Wait thirty seconds and look again.

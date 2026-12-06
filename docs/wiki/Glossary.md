@@ -2,12 +2,6 @@
 
 Terms a novice will meet in these labs, in plain language.
 
-> **Purpose:** look a word up without leaving the wiki.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| As needed | Novice | Nothing |
-
 ## A to C
 
 - **Ansible**: a tool that configures machines by running a playbook: a list of tasks written in YAML. The labs use it in [Lab 05: Ansible](Lab-05-Ansible).

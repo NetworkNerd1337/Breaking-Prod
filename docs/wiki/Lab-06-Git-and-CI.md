@@ -2,13 +2,9 @@
 
 Put the network under version control, make a change on a branch, let CI check it, and learn to break things safely, because the lab is where breaking things is free.
 
-> **Purpose:** the "break prod safely" lesson; a bad change is cheap here, and Git is how you undo it.
+Intermediate, 1 to 2 hours. Have Labs 00 to 05 done, or at least Lab 04 so you can render and push configs. A GitHub account and a fork are optional, and only matter if you want to open a pull request. This is the "break prod safely" lab: a bad change is cheap here, and Git is how you undo it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | Labs 00 to 05 done, or at least Lab 04 (you can render and push configs). A GitHub account and a fork, if you want to open a pull request (optional). |
-
-## What it teaches
+## Key ideas
 
 - A branching workflow for network configuration: never change the network from `main` directly.
 - What the CI workflow in this repo checks, and why. `.github/workflows/ci.yml` runs on every push and pull request and does three things: compile every Python file (`python3 -m py_compile`), validate every YAML file (`yaml.safe_load`), and syntax-check every shell script (`bash -n`). CI catches the cheap mistakes automatically, so humans spend their review time on the change itself.
@@ -25,7 +21,7 @@ The complete steps live in the repository: [labs/06-git-ci/README.md](https://gi
 - After the deliberate break, the facts report shows missing neighbors or routes; after the revert, it shows 3 of 3 routers with 2 `Full` neighbors each.
 - You made the change on a branch, not on `main`, and the CI checks pass locally before you push.
 
-## Common gotchas
+## Snags
 
 - **Changing `main` directly.** Make a branch first. The whole point is that a change is reviewed and checked before it reaches the network.
 - **Committing only the inventory.** Commit the inventory and the configs it renders together; they are one change.

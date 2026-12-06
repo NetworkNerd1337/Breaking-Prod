@@ -2,12 +2,6 @@
 
 Failure modes people actually hit in these labs: the symptom, the likely cause, and what to try. If yours isn't here, open an issue; that's how this page grows.
 
-> **Purpose:** get unstuck without guessing.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| As needed | Novice | The lab you are stuck on |
-
 ## Docker and Containerlab
 
 ### `docker run hello-world` gives a permission error

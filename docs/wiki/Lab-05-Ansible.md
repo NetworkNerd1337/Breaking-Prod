@@ -2,19 +2,15 @@
 
 Configure the routers with an Ansible playbook, then run it twice and prove the second run changes nothing.
 
-> **Purpose:** a playbook you can run at 3 a.m. without fear, because the second run proves the first one was safe.
+Intermediate, 1 to 2 hours. You need Lab 02 (topology deployed), Lab 04 (you understand the template and the rendered configs) and Ansible installed, which `pip install -r requirements.txt` in Lab 00 takes care of. You end up with a playbook you could run at 3 a.m., because the second run proves the first was safe.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | Lab 02 done (topology deployed); Lab 04 done (you understand the template and the rendered configs); Ansible installed (`pip install -r requirements.txt` in Lab 00). |
-
-## What it teaches
+## What's in it
 
 - Ansible inventory, playbooks, and tasks.
 - Why the routers need `raw` instead of the usual modules: Ansible's `command`, `copy`, and `template` modules need Python on the target machine, and the lab routers are Alpine containers with only an SSH server added; there is no Python on them. So every task that runs on a router uses `ansible.builtin.raw`, and template rendering happens on the control node (`delegate_to: localhost`), where Python does exist.
 - Idempotency: the property that makes automation safe to re-run. A playbook you can run twice is a playbook you can put in a pipeline.
 
-## Full steps
+## The steps
 
 The complete steps live in the repository: [labs/05-ansible/README.md](https://github.com/NetworkNerd1337/Breaking-Prod/blob/main/labs/05-ansible/README.md). The short version: read `inventory.ini` (the routers are addressed by their Containerlab names; the rich data still comes from the shared `inventory/devices.yaml`, so there is still one source of truth), gather facts with `playbooks/facts.yml`, configure with `playbooks/configure.yml`, then prove idempotency, change something, run it, run it again unchanged.
 
@@ -25,7 +21,7 @@ The complete steps live in the repository: [labs/05-ansible/README.md](https://g
 - A second, unchanged run reports `changed=0` on all three routers, `ok=7 changed=0 unreachable=0 failed=0` in the recap.
 - You can explain why `raw` is used here and what would break if the playbook used `command` instead.
 
-## Common gotchas
+## Easy ways to go wrong
 
 - **Using `command` or `copy` against a router.** They need Python on the target, and the routers have none. Use `raw` for everything on the router and delegate rendering to `localhost`.
 - **Duplicating the inventory.** The playbooks load the shared `inventory/devices.yaml` with `vars_files`, do not copy interface and OSPF data into `inventory.ini`.

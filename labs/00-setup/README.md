@@ -1,21 +1,8 @@
 # Lab 00: Setup
 
-## Objective
+Install everything the later labs need, and prove each piece works before you depend on it.
 
-Install everything the later labs need, and prove each piece works before you
-depend on it.
-
-## What you will learn
-
-- What the Breaking Prod toolchain is and why each piece is there
-- How to install Docker, Containerlab, Python, and Git
-- How to verify an install instead of assuming it worked
-
-## Prerequisites
-
-- A Linux machine (or Windows with WSL2) with internet access
-- A user account that can use `sudo`
-- About 30 minutes
+You'll set up Docker, Containerlab, Python and Git, learn why each one is on the list, and get in the habit of checking an install instead of assuming it worked. Budget about 30 minutes. All you need is a Linux machine (or Windows with WSL2), internet access and a user account that can use `sudo`.
 
 ## Steps
 
@@ -132,7 +119,7 @@ Your machine is ready for Lab 01.
 The exact versions will differ on your machine. What matters is that every
 line says PASS. A FAIL line tells you what to fix and usually how.
 
-## Check your work
+## Did it work?
 
 - [ ] `docker run --rm hello-world` prints `Hello from Docker!`
 - [ ] `containerlab version` prints a version number

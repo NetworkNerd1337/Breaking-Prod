@@ -1,22 +1,10 @@
 # Lab 06: Git & CI
 
-## Objective
+Put the network under version control, make a change on a branch, let CI check it, and learn to break things safely. This is the lab where breaking things is free.
 
-Put the network under version control, make a change on a branch, let CI
-check it, and learn to break things safely, because the lab is where
-breaking things is free.
+Topics: a branching workflow for network configuration, what this repo's CI workflow checks and why, and how to revert a bad change with Git instead of by hand.
 
-## What you will learn
-
-- A branching workflow for network configuration
-- What the CI workflow in this repo checks, and why
-- How to revert a bad change with Git instead of by hand
-
-## Prerequisites
-
-- Labs 00 to 05 done, or at least Lab 04: you can render and push configs
-- A GitHub account and a fork of this repository, if you want to open a
-  pull request (optional: everything else works locally)
+You need Labs 00 to 05 done, or at least Lab 04 so you can render and push configs. A GitHub account and a fork of this repository only matter if you want to open a pull request; everything else works locally.
 
 ## Steps
 
@@ -124,7 +112,7 @@ that you ran locally.
   routes; after the revert, it shows 3 of 3 routers with 2 `Full` neighbors
   each
 
-## Check your work
+## Before you move on
 
 - [ ] You made the change on a branch, not on `main`
 - [ ] The CI checks pass locally before you push

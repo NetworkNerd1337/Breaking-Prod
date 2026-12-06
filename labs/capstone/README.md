@@ -1,9 +1,6 @@
 # Capstone: Add a Router, Touch Nothing by Hand
 
-## Objective
-
-Grow the network from three routers to four, using only automation: an
-inventory change, a rendered config, and a script. No typing into a router.
+Grow the network from three routers to four, using only automation: an inventory change, a rendered config, and a script. No typing into a router.
 
 ## What you will prove
 

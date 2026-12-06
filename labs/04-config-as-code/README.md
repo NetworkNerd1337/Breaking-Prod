@@ -1,21 +1,10 @@
 # Lab 04: Config as Code
 
-## Objective
+Stop typing configuration into routers. Render it from the inventory with a template, check the difference before you push, and push it with a script.
 
-Stop typing configuration into routers. Render it from the inventory with a
-template, check the difference before you push, and push it with a script.
+That covers Jinja2 templates (one template, one config per router), diffing desired config against running config before you change anything, and pushing with Netmiko, then verifying the network afterwards.
 
-## What you will learn
-
-- Jinja2 templates: one template, one config per router
-- Diffing desired config against running config before you change anything
-- Pushing a config with Netmiko and verifying the network afterwards
-
-## Prerequisites
-
-- Lab 02 done: the topology is deployed
-- Lab 03 done: you have talked to the routers with Netmiko
-- Lab 01 done: you know what is in `inventory/devices.yaml`
+Do Labs 01, 02 and 03 first. The topology should be deployed, and you should already have talked to the routers with Netmiko.
 
 ## The idea
 
@@ -80,7 +69,7 @@ the startup configs disagree: read the diff before going further.
 
 This is the moment config-as-code earns its keep. Change one thing in
 `inventory/devices.yaml`: for example, add a description to `r1`'s `eth1`,
-or change a router-id: then re-render and look at the diff:
+or change a router-id, then re-render and look at the diff:
 
 ```bash
 python3 labs/04-config-as-code/render.py
@@ -123,9 +112,9 @@ what Lab 06 turns into a Git habit.
 Before this lab, a config change meant logging into three routers and typing
 the same thing three times, hoping you typed it the same way each time.
 After it, a config change means editing one file, reading one diff, and
-running one command: and the diff is the same on every router.
+running one command, and the diff is the same on every router.
 
-## Expected output
+## Sample output
 
 - `render.py` exits 0 and writes three files to `rendered/`
 - After your inventory change, `render.py` prints a diff showing only that
@@ -133,7 +122,7 @@ running one command: and the diff is the same on every router.
 - `push.py` reports each router as `no change needed` or `pushed and saved`,
   with all OSPF neighbors `Full` afterwards
 
-## Check your work
+## How to tell you're done
 
 - [ ] Rendered configs match the startup configs before you change anything
 - [ ] After an inventory change, the diff shows only that change

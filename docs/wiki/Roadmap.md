@@ -2,12 +2,6 @@
 
 What comes next after v1. Everything here is **planned, not done**; a public list of what comes next, not a promise of when.
 
-> **Purpose:** see where the project is heading, and where your idea fits.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 5 minutes | Novice | Nothing |
-
 ## Next
 
 - **NetBox as source of truth**: replace the YAML inventory with NetBox: devices, IPs, and prefixes live in NetBox, and the labs read from its API instead of a file. Teaches the inventory pattern real teams use.

@@ -2,12 +2,6 @@
 
 Thanks for helping make the labs, and these pages, better. The fastest contribution is a good issue. You do not need to write code to be useful here.
 
-> **Purpose:** fix a page or a lab without breaking the thing you are fixing.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| As needed | Novice | A GitHub account |
-
 ## Reporting a mistake
 
 Something wrong, a command that failed, a confusing explanation, or a topic you wish was here? Open an issue on GitHub and include:

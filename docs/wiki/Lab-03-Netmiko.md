@@ -28,6 +28,6 @@ The complete steps live in the repository: [labs/03-netmiko/README.md](https://g
 - **A router cannot be reached.** The script prints why, skips that router, and keeps going, and exits non-zero if any router failed. Check your SSH key first.
 - **The report looks wrong.** Start with the raw JSON in `outputs/`; it is the source of truth, not the script.
 - **The sample report's values differ from yours.** The sample in `expected-output/facts-report-sample.md` shows the report format, not a live run. Your numbers should match its shape, not its exact values.
-- **This is the first live run.** No script in this repo has executed against a real router before you run it; the scripts were compile-checked, not live-tested. Each lab's "Check your work" section tells you what a successful run looks like.
+- **This is where the scripts first meet a real (virtual) router.** Until now you've written Python and brought the topology up. `facts.py` is the first script in the series that SSHes into the FRR routers and asks them questions. If your report doesn't look like what the closing check describes, start with the raw JSON in `outputs/`, then check your SSH key. Still stuck? Open an issue.
 
 **Next:** [Lab 04: Config as Code](Lab-04-Config-as-Code)

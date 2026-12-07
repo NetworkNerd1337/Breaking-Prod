@@ -51,6 +51,14 @@ flowchart LR
 
 See [The Reference Network](The-Reference-Network) for the full addressing table and what "healthy" looks like.
 
+## Answers
+
+**Spoiler warning.** The only answer key is on the `solutions` branch: a finished `labs/01-python-basics/solutions/build_inventory.py` for Lab 01. The other labs ship their working scripts and configs in the lab folders, so there is no separate key for them.
+
+The capstone is checked by `labs/capstone/verify.py`, which reports pass or fail. Reading ahead in a lab's README can still give away its steps, so work through the labs in order.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Cloud Ops Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
